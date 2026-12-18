@@ -71,12 +71,12 @@ def willDelete(torrent):
     if upspeed > 50 * 1024 or status == 'stoppedUP' or category == 'NoDel':  # 假设 stalledUP 表示暂停
         return False
     
-    # 3. 删除条件3: 如果做种时间大于 30分钟（1800秒）
-    elif seeding_time > 1800:  # 0.5h
+    # 3. 删除条件3: 如果做种时间大于 15分钟（900秒）
+    elif seeding_time > 900:  # 0.5h
         return True
     
-    # 4. 删除条件4: 如果种子添加超过 4 小时
-    elif time.time() - added_on > 3600 * 4:  # 4h
+    # 4. 删除条件4: 如果种子添加超过 2 小时
+    elif time.time() - added_on > 3600 * 2:  # 2h
         return True
     
     else:
